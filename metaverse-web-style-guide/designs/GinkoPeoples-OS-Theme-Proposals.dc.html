@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#0A0F14; font-family:'Noto Sans KR',sans-serif; }
+a { color:#35B6E8; } a:hover { color:#F5C242; }
+</style>
+</helmet>
+<section style="padding:48px; display:flex; flex-direction:column; gap:28px;">
+  <div style="display:flex; align-items:center; gap:14px;">
+    <img src="uploads/jingkotree-emblem.svg" style="width:38px; height:38px;" alt="">
+    <div>
+      <div style="font-weight:700; font-size:28px; color:#E8EEF2;">GinkoPeoples OS — 컬러 테마 5종 제안</div>
+      <div style="font-size:14px; color:#7A8794; margin-top:2px;">동일 구조 · 팔레트만 교체 · 면 색 강조 원칙 유지</div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start;">
+    <sc-for list="{{ themes }}" as="t" hint-placeholder-count="5">
+      <div style="width:440px; display:flex; flex-direction:column; gap:14px;">
+        <!-- 헤더 -->
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div style="background:{{ t.accent }}; color:{{ t.onAccent }}; font-family:'JetBrains Mono',monospace; font-weight:700; font-size:13px; padding:4px 12px; border-radius:999px;">{{ t.key }}</div>
+          <div style="font-size:18px; font-weight:700; color:#E8EEF2;">{{ t.name }}</div>
+        </div>
+        <div style="font-size:12px; color:#7A8794; line-height:1.5;">{{ t.desc }}</div>
+
+        <!-- 미니 OS 목업 -->
+        <div style="height:300px; border-radius:12px; overflow:hidden; background:{{ t.wall }}; display:flex; flex-direction:column; position:relative;">
+          <!-- 워터마크 -->
+          <div style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:.5;">
+            <img src="uploads/jingkotree-emblem.svg" style="width:70px; height:70px; filter:{{ t.wallMark }};" alt="">
+          </div>
+          <!-- 상단바 -->
+          <div style="height:38px; background:{{ t.bar }}; display:flex; align-items:center; gap:6px; padding:0 10px; position:relative; z-index:1;">
+            <div style="width:26px; height:26px; border-radius:4px; background:{{ t.raised }}; display:flex; align-items:center; justify-content:center;"><img src="uploads/jingkotree-emblem.svg" style="width:15px; height:15px;" alt=""></div>
+            <div style="flex:1; max-width:150px; background:{{ t.raised }}; border:1px solid {{ t.border }}; border-radius:4px; padding:5px 10px; font-size:11px; color:{{ t.dim }};">검색…</div>
+            <div style="width:26px; height:26px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px; background:{{ t.raised }};"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="{{ t.accent }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg><div style="width:12px; height:2px; border-radius:1px; background:{{ t.accent }};"></div></div>
+            <div style="margin-left:auto; display:flex; align-items:center; gap:8px; font-size:10px; color:{{ t.text }};"><div style="width:16px; height:16px; border-radius:50%; background:{{ t.accent }}; color:{{ t.onAccent }}; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:9px;">3</div></div>
+          </div>
+          <!-- 창 -->
+          <div style="flex:1; margin:14px; border-radius:8px; overflow:hidden; background:{{ t.base }}; border:1px solid {{ t.border }}; display:flex; flex-direction:column; position:relative; z-index:1; box-shadow:0 12px 30px rgba(0,0,0,.35);">
+            <div style="height:30px; background:{{ t.bar }}; display:flex; align-items:center; gap:8px; padding:0 6px 0 12px;">
+              <div style="font-size:11px; font-weight:700; color:{{ t.text }};">보관함</div>
+              <div style="display:flex; gap:2px; margin-left:auto;">
+                <div style="width:22px; height:20px; border-radius:3px; display:flex; align-items:center; justify-content:center;"><div style="width:8px; height:2px; background:{{ t.dim }};"></div></div>
+                <div style="width:22px; height:20px; border-radius:3px; display:flex; align-items:center; justify-content:center;"><div style="width:8px; height:8px; border:1.5px solid {{ t.dim }}; border-radius:1px;"></div></div>
+                <div style="width:22px; height:20px; border-radius:3px; background:{{ t.danger }}; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-size:11px; font-weight:700;">×</div>
+              </div>
+            </div>
+            <div style="flex:1; display:flex; min-height:0;">
+              <div style="width:96px; background:{{ t.panel }}; padding:8px 6px; display:flex; flex-direction:column; gap:3px;">
+                <div style="font-size:12px; padding:6px 8px; border-radius:4px; background:{{ t.raised }}; color:{{ t.text }}; font-weight:700; display:flex; align-items:center; gap:6px;"><div style="width:8px; height:8px; border-radius:2px; background:{{ t.accent }};"></div>받은 파일</div>
+                <div style="font-size:12px; padding:6px 8px; border-radius:4px; color:{{ t.dim }}; display:flex; align-items:center; gap:6px;"><div style="width:8px; height:8px; border-radius:2px; background:{{ t.cyan }};"></div>사진</div>
+                <div style="font-size:12px; padding:6px 8px; border-radius:4px; color:{{ t.dim }}; display:flex; align-items:center; gap:6px;"><div style="width:8px; height:8px; border-radius:2px; background:{{ t.dim }};"></div>문서</div>
+              </div>
+              <div style="flex:1; padding:12px; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; align-content:start;">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:5px;"><div style="width:34px; height:42px; background:{{ t.raised }}; border-radius:3px;"></div><div style="width:80%; height:6px; border-radius:3px; background:{{ t.dim }}; opacity:.4;"></div></div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:5px; background:{{ t.raised }}; outline:1px solid {{ t.cyan }}; border-radius:6px; padding:4px 0;"><div style="width:34px; height:42px; background:{{ t.text }}; border-radius:3px;"></div><div style="width:80%; height:6px; border-radius:3px; background:{{ t.text }}; opacity:.6;"></div></div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:5px;"><div style="width:34px; height:42px; background:{{ t.raised }}; border-radius:3px;"></div><div style="width:80%; height:6px; border-radius:3px; background:{{ t.dim }}; opacity:.4;"></div></div>
+              </div>
+            </div>
+            <!-- 버튼 행 -->
+            <div style="padding:8px 12px; background:{{ t.panel }}; display:flex; gap:6px;">
+              <div style="background:{{ t.raised }}; color:{{ t.accent }}; font-size:11px; font-weight:700; padding:6px 12px; border-radius:4px;">열기</div>
+              <div style="background:{{ t.green }}; color:{{ t.onAccent }}; font-size:11px; font-weight:700; padding:6px 12px; border-radius:4px;">승인</div>
+              <div style="background:{{ t.danger }}; color:#FFFFFF; font-size:11px; font-weight:700; padding:6px 12px; border-radius:4px;">삭제</div>
+              <div style="margin-left:auto; background:{{ t.cyan }}; color:{{ t.onAccent }}; font-size:11px; font-weight:700; padding:6px 12px; border-radius:4px;">강조</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 스와치 -->
+        <div style="display:flex; gap:6px;">
+          <sc-for list="{{ t.swatches }}" as="sw" hint-placeholder-count="6">
+            <div style="flex:1; display:flex; flex-direction:column; gap:4px;">
+              <div style="height:26px; border-radius:4px; background:{{ sw.hex }}; border:1px solid rgba(255,255,255,.06);"></div>
+              <div style="font-size:9px; color:#7A8794; font-family:'JetBrains Mono',monospace; text-align:center;">{{ sw.hex }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (arr) => arr.map(hex => ({ hex }));
+    const themes = [
+      {
+        key:'T1', name:'미드나잇 하버 (기본)', desc:'현재 GinkoPeoples OS 팔레트. 깊은 네이비 + 골드/시안.',
+        wall:'#45AEDD', wallMark:'brightness(0) invert(1)', bar:'#0E1B26', base:'#0E2536', panel:'#12293B', raised:'#16374E',
+        border:'#1E4763', accent:'#F5C242', onAccent:'#16374E', cyan:'#35B6E8', green:'#6FBF73', danger:'#C4271D',
+        text:'#DCE8F0', dim:'#8FA9BC',
+        swatches: sw(['#0E1B26','#0E2536','#16374E','#F5C242','#35B6E8','#6FBF73']),
+      },
+      {
+        key:'T2', name:'포레스트 링크스', desc:'짙은 森 그린 + 앰버. 자연·성장 무드.',
+        wall:'#6FA36B', wallMark:'brightness(0) invert(1)', bar:'#101B14', base:'#122019', panel:'#17281F', raised:'#1F3A2C',
+        border:'#2A4A38', accent:'#E8A33D', onAccent:'#122019', cyan:'#5FC9A8', green:'#7FBF6F', danger:'#C4472D',
+        text:'#DDE8DE', dim:'#8FA898',
+        swatches: sw(['#101B14','#122019','#1F3A2C','#E8A33D','#5FC9A8','#7FBF6F']),
+      },
+      {
+        key:'T3', name:'로열 앰시스트', desc:'딥 플럼 퍼플 + 로즈골드. 마법·환상 무드.',
+        wall:'#8E6FC4', wallMark:'brightness(0) invert(1)', bar:'#181025', base:'#1E1430', panel:'#281A3F', raised:'#382454',
+        border:'#453066', accent:'#E7A6C4', onAccent:'#1E1430', cyan:'#7F9FE8', green:'#7FC49B', danger:'#D5486A',
+        text:'#E6DEF0', dim:'#9E8FB8',
+        swatches: sw(['#181025','#1E1430','#382454','#E7A6C4','#7F9FE8','#D5486A']),
+      },
+      {
+        key:'T4', name:'선셋 엠버', desc:'차콜 + 코럴/앰버 웜톤. 따뜻하고 아늑한 무드.',
+        wall:'#E08A5A', wallMark:'brightness(0) invert(1)', bar:'#1A1512', base:'#221B16', panel:'#2C231C', raised:'#3E3025',
+        border:'#4E3D2E', accent:'#F5A742', onAccent:'#221B16', cyan:'#5FB8C9', green:'#9FBF5F', danger:'#E0552F',
+        text:'#EDE3D8', dim:'#A8988A',
+        swatches: sw(['#1A1512','#221B16','#3E3025','#F5A742','#5FB8C9','#E0552F']),
+      },
+      {
+        key:'T5', name:'노르딕 프로스트', desc:'쿨 슬레이트 + 아이스 블루. 미니멀·정제된 무드.',
+        wall:'#7FA0B8', wallMark:'brightness(0) invert(1)', bar:'#12171C', base:'#171E25', panel:'#1D2730', raised:'#293641',
+        border:'#33434F', accent:'#6FD0E8', onAccent:'#12171C', cyan:'#7FB8E0', green:'#7FCBB0', danger:'#D5605A',
+        text:'#DEE6EC', dim:'#8B9AA6',
+        swatches: sw(['#12171C','#171E25','#293641','#6FD0E8','#7FB8E0','#7FCBB0']),
+      },
+      {
+        key:'T6', name:'체리 블라썸', desc:'웜 그레이 + 사쿠라 핑크/민트. 부드럽고 따뜻한 봄 무드.',
+        wall:'#E8A6BC', wallMark:'brightness(0) invert(1)', bar:'#1C1618', base:'#241C1F', panel:'#2E2327', raised:'#3F3035',
+        border:'#4E3C42', accent:'#F0A0B8', onAccent:'#241C1F', cyan:'#7FCBB8', green:'#9FC97F', danger:'#D5556A',
+        text:'#EDE0E4', dim:'#A8949B',
+        swatches: sw(['#1C1618','#241C1F','#3F3035','#F0A0B8','#7FCBB8','#9FC97F']),
+      },
+      {
+        key:'T7', name:'딥 오션 아비스', desc:'거의 검정에 가까운 청록 + 형광 시안/라임. 심해·테크 무드.',
+        wall:'#2E9E9E', wallMark:'brightness(0) invert(1)', bar:'#08110F', base:'#0B1715', panel:'#10201D', raised:'#153029',
+        border:'#1E4038', accent:'#3FE0C4', onAccent:'#0B1715', cyan:'#4FD8E8', green:'#A8E85F', danger:'#E0554F',
+        text:'#D8ECE6', dim:'#7FA096',
+        swatches: sw(['#08110F','#0B1715','#153029','#3FE0C4','#4FD8E8','#A8E85F']),
+      },
+      {
+        key:'T8', name:'테라코타 클레이', desc:'따뜻한 흙빛 브라운 + 테라코타/올리브. 도예·공예 무드.',
+        wall:'#C77B54', wallMark:'brightness(0) invert(1)', bar:'#1B1512', base:'#231B17', panel:'#2D231D', raised:'#3E3128',
+        border:'#4E3E32', accent:'#D98A5A', onAccent:'#231B17', cyan:'#8FB89A', green:'#A8B36A', danger:'#C4472D',
+        text:'#EAE0D6', dim:'#A69686',
+        swatches: sw(['#1B1512','#231B17','#3E3128','#D98A5A','#8FB89A','#A8B36A']),
+      },
+      {
+        key:'T9', name:'모노 잉크', desc:'순수 뉴트럴 그레이스케일 + 단일 골드 액센트. 절제된 모노톤.',
+        wall:'#9AA0A6', wallMark:'brightness(0) invert(1)', bar:'#111213', base:'#17191B', panel:'#1E2124', raised:'#2A2E32',
+        border:'#363B40', accent:'#E8B84D', onAccent:'#17191B', cyan:'#9AA6AE', green:'#8FB88F', danger:'#C4554D',
+        text:'#E4E6E8', dim:'#8B9298',
+        swatches: sw(['#111213','#17191B','#2A2E32','#E8B84D','#9AA6AE','#8FB88F']),
+      },
+      {
+        key:'T10', name:'네온 사이버', desc:'딥 인디고 + 마젠타/사이언 네온. 하이테크·게임 UI 무드.',
+        wall:'#6E5AE0', wallMark:'brightness(0) invert(1)', bar:'#0E0C1C', base:'#141126', panel:'#1C1733', raised:'#282047',
+        border:'#352C5A', accent:'#F45FC4', onAccent:'#141126', cyan:'#4FE0F0', green:'#7FE8B0', danger:'#F0485F',
+        text:'#E4DEF4', dim:'#8F86B8',
+        swatches: sw(['#0E0C1C','#141126','#282047','#F45FC4','#4FE0F0','#7FE8B0']),
+      },
+    ];
+    return { themes };
+  }
+}
+</script>
+</body>
+</html>

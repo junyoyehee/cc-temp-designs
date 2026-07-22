@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#0A1622; font-family:'Noto Sans KR',sans-serif; }
+a { color:#35B6E8; } a:hover { color:#F5C242; }
+</style>
+</helmet>
+<section style="padding:48px; display:flex; flex-direction:column; gap:28px;">
+  <div style="display:flex; align-items:center; gap:14px;">
+    <img src="uploads/jingkotree-emblem.svg" style="width:38px; height:38px;" alt="">
+    <div>
+      <div style="font-weight:700; font-size:28px; color:#DCE8F0;">GinkoPeoples OS 스타일 가이드</div>
+      <div style="font-size:14px; color:#5B8CAB; margin-top:2px;">데스크톱 셸 · 다크 네이비 UI · JingkoTree</div>
+    </div>
+  </div>
+  <div style="width:100%; background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:20px 22px; display:flex; gap:16px; align-items:flex-start;">
+    <div style="width:30px; height:30px; border-radius:6px; background:rgba(224,58,47,.15); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#E03A2F" stroke-width="2.2" stroke-linecap="round"><path d="M6 6 L18 18"></path><circle cx="12" cy="12" r="9"></circle></svg></div>
+    <div>
+      <div style="font-size:14px; font-weight:700; color:#DCE8F0; margin-bottom:6px;">강조 원칙 — 면 색으로 강조, 액센트 보더선은 지양</div>
+      <div style="font-size:13px; color:#B8D4E6; line-height:1.7;">상·하·좌·우에 컬러 보더선(예: 좌측 3px 골드 라인)을 덧대 강조하는 방식은 사용하지 않는다. 대신 <span style="color:#F5C242; font-weight:700;">배경 면 색</span>(#16374E 강조·#1E4763 hover), <span style="color:#35B6E8; font-weight:700;">아웃라인 1px</span>(선택 상태), 또는 <span style="color:#DCE8F0; font-weight:700;">텍스트/아이콘 색</span>으로 위계를 표현한다. 보더 #1E4763은 요소를 <span style="color:#DCE8F0;">구분</span>하는 용도로만 쓰고 강조 수단으로 쓰지 않는다.</div>
+    </div>
+  </div>
+  <div style="display:flex; gap:36px; flex-wrap:wrap; align-items:flex-start;">
+
+    <!-- 컬러 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">COLOR — 서피스 램프 &amp; 액센트</div>
+      <div style="width:560px; background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:18px;">
+        <div>
+          <div style="font-size:11px; font-weight:700; color:#8FA9BC; margin-bottom:8px;">서피스 (배경 램프, 어두운 순)</div>
+          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px;">
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#0E1B26; border:1px solid #1E4763;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Bar</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#0E1B26</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#0E2536; border:1px solid #1E4763;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Base</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#0E2536</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#12293B; border:1px solid #1E4763;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Panel</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#12293B</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#16374E;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Raised</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#16374E</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#1E4763;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Hover</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#1E4763</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; color:#8FA9BC; margin-bottom:8px;">액센트 &amp; 상태</div>
+          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:8px;">
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#F5C242;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Gold</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#F5C242</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#35B6E8;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Cyan</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#35B6E8</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#6FBF73;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Green</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#6FBF73</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#E03A2F;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Red</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#E03A2F</div></div>
+            <div style="display:flex; flex-direction:column; gap:5px;"><div style="height:52px; border-radius:8px; background:#45AEDD;"></div><div style="font-size:11px; font-weight:700; color:#DCE8F0;">Sky BG</div><div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">#45AEDD</div></div>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:11px; font-weight:700; color:#8FA9BC; margin-bottom:8px;">텍스트 &amp; 보더</div>
+          <div style="display:flex; gap:16px; flex-wrap:wrap;">
+            <div style="font-size:13px; color:#FFFFFF;">■ #FFFFFF 강조</div>
+            <div style="font-size:13px; color:#DCE8F0;">■ #DCE8F0 본문</div>
+            <div style="font-size:13px; color:#B8D4E6;">■ #B8D4E6 보조</div>
+            <div style="font-size:13px; color:#8FA9BC;">■ #8FA9BC 캡션</div>
+            <div style="font-size:13px; color:#5B8CAB;">■ #5B8CAB 라벨</div>
+            <div style="font-size:13px; color:#1E4763;">■ #1E4763 보더</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 타이포 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">TYPOGRAPHY</div>
+      <div style="width:420px; background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:14px;">
+        <div style="font-size:22px; font-weight:700; color:#FFFFFF;">보관함 JingkoTree Storage</div>
+        <div style="font-size:12px; color:#5B8CAB;">Title — Noto Sans KR Bold 22 · 창 제목·헤더</div>
+        <div style="font-size:15px; font-weight:700; color:#DCE8F0;">받은 파일 · 섹션 제목 15 Bold</div>
+        <div style="font-size:13px; color:#DCE8F0; line-height:1.6;">본문·메뉴 항목은 Noto Sans KR 13px. 어두운 서피스 위에서 #DCE8F0로 대비를 확보합니다.</div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:.1em; color:#5B8CAB;">SIDEBAR LABEL · 11 · 자간 .1em</div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:12px; color:#B8D4E6; background:#0E2536; border:1px solid #1E4763; border-radius:6px; padding:8px 12px;">mono — 경로·수치 3.4 GB / 10 GB</div>
+      </div>
+    </div>
+
+    <!-- 상단바 / 작업표시줄 -->
+    <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">TASKBAR / TOP BAR — 높이 52 · #0E1B26</div>
+      <div style="border-radius:12px; overflow:hidden; border:1px solid #1E4763;">
+        <div style="height:52px; background:#0E1B26; display:flex; align-items:center; gap:8px; padding:0 12px;">
+          <div style="width:40px; height:40px; border-radius:4px; background:#1E4763; display:flex; align-items:center; justify-content:center;"><img src="uploads/jingkotree-emblem.svg" style="width:24px; height:24px;" alt=""></div>
+          <div style="display:flex; align-items:center; gap:8px; background:#16374E; border:1px solid #1E4763; border-radius:4px; padding:8px 14px; width:280px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B8CAB" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.5 15.5 L20 20"></path></svg><div style="font-size:13px; color:#5B8CAB;">검색하려면 여기에 입력하세요.</div></div>
+          <div style="display:flex; gap:2px;">
+            <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg></div>
+            <div style="width:40px; height:40px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px; background:#1E4763;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="3.4"></circle><path d="M3.5 19 C3.5 15.8 6 14 9 14 C12 14 14.5 15.8 14.5 19"></path><circle cx="17" cy="8" r="2.6"></circle><path d="M16 13.6 C18.6 13.6 20.5 15.2 20.5 18"></path></svg><div style="width:16px; height:2px; border-radius:1px; background:#F5C242;"></div></div>
+          </div>
+          <div style="margin-left:auto; display:flex; align-items:center; gap:14px; font-size:12px; color:#DCE8F0;"><div style="font-weight:700;">한</div><div style="display:flex; align-items:center; gap:6px;"><div style="width:14px; height:14px; border-radius:50%; background:#F08040;"></div>27°C</div><div style="text-align:right; line-height:1.4;"><div>오후 1:15</div><div style="color:#8FA9BC;">2026-07-20</div></div><div style="width:22px; height:22px; border-radius:50%; background:#F5C242; color:#16374E; font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center;">5</div></div>
+        </div>
+      </div>
+      <div style="font-size:11px; color:#8FA9BC;">아이콘 40×40 · 라운드 4 · hover #1E4763 · 실행 중 골드 인디케이터 바(16×2). 상단바는 하단 보더, 하단바는 상단 보더.</div>
+    </div>
+
+    <!-- 창 (윈도우) -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">WINDOW — 타이틀바 + 트래픽 컨트롤</div>
+      <div style="width:520px; background:#0E2536; border:1px solid #1E4763; border-radius:8px; overflow:hidden; box-shadow:0 20px 50px rgba(6,25,40,.45);">
+        <div style="display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; background:#0E1B26;">
+          <img src="uploads/jingkotree-emblem.svg" style="width:18px; height:18px;" alt="">
+          <div style="font-size:13px; font-weight:700; color:#DCE8F0;">창 제목</div>
+          <div style="display:flex; gap:2px; margin-left:auto;">
+            <div style="width:36px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4" stroke-linecap="round"><path d="M5 12 H19"></path></svg></div>
+            <div style="width:36px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></div>
+            <div style="width:36px; height:28px; border-radius:4px; background:#C4271D; display:flex; align-items:center; justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></div>
+          </div>
+        </div>
+        <div style="padding:20px; display:flex; align-items:center; justify-content:center; height:120px; color:#5B8CAB; font-size:13px;">앱 본문 영역</div>
+      </div>
+      <div style="font-size:11px; color:#8FA9BC;">타이틀바 #0E1B26 · 컨트롤 36×28 · 닫기 hover #C4271D · 창 라운드 8 · 그림자 0 20 50.</div>
+    </div>
+
+    <!-- 버튼 & 입력 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">BUTTONS &amp; INPUTS — 각진 4px</div>
+      <div style="width:520px; background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:22px; display:flex; flex-direction:column; gap:16px;">
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div style="background:#16374E; color:#F5C242; font-size:13px; font-weight:700; padding:9px 20px; border-radius:4px; cursor:pointer;" style-hover="background:#1E4763;">기본 (Gold on Navy)</div>
+          <div style="background:#35B6E8; color:#0E2536; font-size:13px; font-weight:700; padding:9px 20px; border-radius:4px; cursor:pointer;">강조 (Cyan)</div>
+          <div style="background:#6FBF73; color:#0E2536; font-size:13px; font-weight:700; padding:9px 20px; border-radius:4px; cursor:pointer;">승인 (Green)</div>
+          <div style="background:#E03A2F; color:#FFFFFF; font-size:13px; font-weight:700; padding:9px 20px; border-radius:4px; cursor:pointer;">위험 (Red)</div>
+          <div style="background:transparent; color:#B8D4E6; font-size:13px; font-weight:700; padding:8px 18px; border-radius:4px; border:1px solid #1E4763; cursor:pointer;">보조</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <div style="background:#0E2536; border:1px solid #1E4763; border-radius:4px; padding:9px 14px; width:200px; color:#5B8CAB; font-size:13px;">입력하세요…</div>
+          <div style="background:#0E2536; border:2px solid #35B6E8; border-radius:4px; padding:8px 14px; width:200px; color:#DCE8F0; font-size:13px; box-shadow:0 0 0 4px rgba(53,182,232,.15);">포커스 상태<span style="color:#35B6E8;">|</span></div>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <div style="display:flex; background:#0E2536; border:1px solid #1E4763; border-radius:6px; padding:3px;"><div style="padding:6px 16px; border-radius:4px; font-size:12px; font-weight:700; background:#F5C242; color:#16374E;">전체</div><div style="padding:6px 16px; font-size:12px; color:#8FA9BC;">사진</div><div style="padding:6px 16px; font-size:12px; color:#8FA9BC;">문서</div></div>
+          <div style="width:44px; height:24px; border-radius:999px; background:#F5C242; position:relative;"><div style="position:absolute; top:3px; right:3px; width:18px; height:18px; border-radius:50%; background:#16374E;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 사이드바 & 리스트 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">SIDEBAR &amp; LIST</div>
+      <div style="width:240px; background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:14px 10px; display:flex; flex-direction:column; gap:2px;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:.1em; color:#5B8CAB; padding:4px 10px 8px;">즐겨찾기</div>
+        <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; background:#1E4763; color:#FFFFFF; font-weight:700;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 H15 L19 8 V20 H6 Z"></path><path d="M15 4 V8 H19"></path></svg>선택된 항목</div>
+        <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; color:#DCE8F0;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V15 M7 11 L12 16 L17 11"></path><path d="M5 19 H19"></path></svg>기본 항목</div>
+        <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; color:#DCE8F0;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>폴더</div>
+      </div>
+      <div style="font-size:11px; color:#8FA9BC; width:240px;">항목 라운드 4 · 활성 #1E4763 + 흰 볼드 + 골드 아이콘 · 그룹 라벨 11 대문자.</div>
+    </div>
+
+    <!-- 파일 타일 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">FILE TILE — 접힌 모서리</div>
+      <div style="width:300px; background:#0E2536; border:1px solid #1E4763; border-radius:12px; padding:18px; display:flex; gap:10px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0;">기본</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; background:#16374E; outline:1px solid #35B6E8;">
+          <div style="width:56px; height:68px; background:#DCE8F0; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#16374E; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2E8FC4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 H20 M12 4 C14.5 6.5 14.5 17.5 12 20 C9.5 17.5 9.5 6.5 12 4"></path></svg></div>
+          <div style="font-size:12px; color:#FFFFFF; font-weight:700;">선택됨</div>
+        </div>
+      </div>
+      <div style="font-size:11px; color:#8FA9BC; width:300px;">타일 56×68 · 라운드 4 · 우상단 접힌 모서리 · 선택 시 #16374E + 시안 아웃라인.</div>
+    </div>
+
+    <!-- 오버레이 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">OVERLAYS — 토스트 · 다이얼로그 · 알림</div>
+      <div style="display:flex; flex-direction:column; gap:12px; width:340px;">
+        <div style="background:#12293B; border:1px solid #1E4763; border-radius:8px; padding:14px 16px; display:flex; gap:12px; align-items:center; box-shadow:0 16px 40px rgba(6,25,40,.6);">
+          <img src="uploads/jingkotree-emblem.svg" style="width:26px; height:26px; flex-shrink:0;" alt="">
+          <div><div style="font-size:13px; font-weight:700; color:#DCE8F0;">토스트 알림</div><div style="font-size:12px; color:#8FA9BC;">엠블럼 · 닫기(X)</div></div>
+        </div>
+        <div style="background:#12293B; border:1px solid #1E4763; border-radius:8px; overflow:hidden; box-shadow:0 24px 60px rgba(6,25,40,.7);">
+          <div style="padding:18px 20px 6px;"><div style="font-size:15px; font-weight:700; color:#DCE8F0; margin-bottom:6px;">다이얼로그 제목</div><div style="font-size:12px; color:#8FA9BC; line-height:1.6;">모달 오버레이 rgba(6,25,40,.6) 위에 표시.</div></div>
+          <div style="display:flex; gap:8px; justify-content:flex-end; padding:16px 20px;"><div style="background:#1E4763; color:#B8D4E6; font-size:12px; font-weight:700; padding:8px 18px; border-radius:4px;">취소</div><div style="background:#6FBF73; color:#0E2536; font-size:12px; font-weight:700; padding:8px 18px; border-radius:4px;">확인</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 아이콘 -->
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">ICON — 라인 스트로크 2.2 · 라운드 조인</div>
+      <div style="width:300px; background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:18px; display:flex; gap:14px; flex-wrap:wrap;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V15 M7 11 L12 16 L17 11"></path><path d="M5 19 H19"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C16 3 19.5 6 19.5 10 C19.5 14 16 16.5 12 16.5 L7 20 L8 15.5 C5.8 14.2 4.5 12.3 4.5 10 C4.5 6 8 3 12 3 Z"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"></circle><path d="M3.5 19 C3.5 15.8 6 14 9 14 C12 14 14.5 15.8 14.5 19"></path><circle cx="17" cy="8" r="2.6"></circle><path d="M16 13.6 C18.6 13.6 20.5 15.2 20.5 18"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E88078" stroke-width="2.2" stroke-linecap="round"><path d="M5 7 H19 M9 7 V4.5 H15 V7 M7 7 L8 20 H16 L17 7"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L14.5 8.5 L20.5 9 L16 13 L17.5 19 L12 15.8 L6.5 19 L8 13 L3.5 9 L9.5 8.5 Z"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8FA9BC" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.8 7.8 M16.2 16.2 L18.4 18.4 M5.6 18.4 L7.8 16.2 M16.2 7.8 L18.4 5.6"></path></svg>
+      </div>
+    </div>
+
+  </div>
+</section>
+</x-dc>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#0E2536; font-family:'Noto Sans KR',sans-serif; }
+a { color:#35B6E8; } a:hover { color:#F5C242; }
+</style>
+</helmet>
+<div style="height:100vh; display:flex; flex-direction:column; background:#45AEDD; overflow:hidden;">
+  <!-- 작업표시줄 -->
+  <div style="height:52px; background:#0E1B26; border-bottom:1px solid #1E4763; display:flex; align-items:center; gap:8px; padding:0 12px; flex-shrink:0;">
+    <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer; background:{{ startBtnBg }};" style-hover="background:#1E4763;" onClick="{{ toggleStart }}">
+      <img src="uploads/jingkotree-emblem.svg" style="width:24px; height:24px;" alt="">
+    </div>
+    <div style="display:flex; align-items:center; gap:8px; background:#16374E; border:1px solid #1E4763; border-radius:4px; padding:8px 14px; width:280px; min-width:0; flex-shrink:1; overflow:hidden;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B8CAB" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.5 15.5 L20 20"></path></svg>
+      <div style="font-size:13px; color:#5B8CAB; white-space:nowrap; overflow:hidden;">검색하려면 여기에 입력하세요.</div>
+    </div>
+    <div style="display:flex; gap:2px;">
+      <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11"></path><path d="M6 10 V19 H18 V10"></path></svg></div>
+      <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"></circle><path d="M3.5 19 C3.5 15.8 6 14 9 14 C12 14 14.5 15.8 14.5 19"></path><circle cx="17" cy="8" r="2.6"></circle><path d="M16 13.6 C18.6 13.6 20.5 15.2 20.5 18"></path></svg></div>
+      <div style="width:40px; height:40px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px; cursor:pointer; background:{{ storageTabBg }};" style-hover="background:#1E4763;" onClick="{{ toggleStorage }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>
+        <div style="width:16px; height:2px; border-radius:1px; background:{{ storageTabBar }};"></div>
+      </div>
+      <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C16 3 19.5 6 19.5 10 C19.5 14 16 16.5 12 16.5 L7 20 L8 15.5 C5.8 14.2 4.5 12.3 4.5 10 C4.5 6 8 3 12 3 Z"></path></svg></div>
+      <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7 H18 L19.5 20 H4.5 Z"></path><path d="M9 10 V7 C9 5.3 10.3 4 12 4 C13.7 4 15 5.3 15 7 V10"></path></svg></div>
+      <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C12 21 5 14.5 5 9.5 C5 5.9 8.1 3 12 3 C15.9 3 19 5.9 19 9.5 C19 14.5 12 21 12 21 Z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg></div>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:14px; font-size:12px; color:#DCE8F0;">
+      <div style="font-weight:700;">한</div>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 C8.5 5.5 15.5 5.5 20 10 M7 13.5 C10 10.8 14 10.8 17 13.5 M10 17 C11.2 16 12.8 16 14 17"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 V14 H8 L13 19 V5 L8 10 Z"></path><path d="M16.5 9 C18 10.5 18 13.5 16.5 15"></path></svg>
+      <div style="display:flex; align-items:center; gap:6px; white-space:nowrap;"><div style="width:14px; height:14px; border-radius:50%; background:#F08040;"></div>27°C 맑음</div>
+      <div style="text-align:right; line-height:1.4;"><div>오후 1:15</div><div style="color:#8FA9BC;">2026-07-18</div></div>
+      <div style="width:22px; height:22px; border-radius:50%; background:#F5C242; color:#16374E; font-weight:700; font-size:12px; display:flex; align-items:center; justify-content:center;">5</div>
+    </div>
+  </div>
+  <!-- 바탕화면 -->
+  <div style="flex:1; position:relative; min-height:0;">
+    <div style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; opacity:.6;">
+      <img src="uploads/jingkotree-emblem.svg" style="width:120px; height:120px;" alt="JingkoTree emblem">
+      <img src="uploads/jingkotree-lockup.svg" style="width:260px; height:64px;" alt="JingkoTree">
+    </div>
+    <!-- 보관함 팝업 -->
+    <sc-if value="{{ storageOpen }}" hint-placeholder-val="{{ true }}">
+      <div style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:min(1240px,94%); height:88%; display:flex; flex-direction:column; border:1px solid #1E4763; border-radius:8px; overflow:hidden; box-shadow:0 24px 60px rgba(6,25,40,.45);">
+        <div style="display:flex; align-items:center; gap:10px; padding:8px 8px 8px 14px; background:#0E1B26; flex-shrink:0;">
+          <img src="uploads/jingkotree-emblem.svg" style="width:18px; height:18px;" alt="">
+          <div style="font-size:13px; font-weight:700; color:#DCE8F0;">보관함</div>
+          <div style="display:flex; gap:2px; margin-left:auto;">
+            <div style="width:36px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;" onClick="{{ closeStorage }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4" stroke-linecap="round"><path d="M5 12 H19"></path></svg></div>
+            <div style="width:36px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></div>
+            <div style="width:36px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#C4271D;" onClick="{{ closeStorage }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></div>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; flex:1; min-height:0; background:#0E2536; color:#DCE8F0; overflow:hidden;">
+
+  <!-- 툴바 -->
+  <div style="display:flex; align-items:center; gap:8px; padding:10px 16px; background:#16374E; border-bottom:1px solid #1E4763; flex-shrink:0;">
+    <div style="display:flex; align-items:center; gap:8px; margin-right:8px;">
+      <img src="uploads/jingkotree-emblem.svg" style="width:26px; height:26px;" alt="">
+      <div style="font-weight:700; font-size:15px; color:#FFFFFF;">보관함 <span style="color:#5B8CAB; font-weight:500; font-size:12px;">JingkoTree Storage</span></div>
+    </div>
+    <div style="width:1px; height:24px; background:#1E4763;"></div>
+    <div style="display:flex; gap:6px;">
+      <div style="display:flex; align-items:center; gap:6px; background:#1E4763; border-radius:4px; padding:7px 14px; font-size:13px; white-space:nowrap; flex-shrink:0; font-weight:700; color:#FFFFFF; cursor:pointer;" style-hover="background:#2A567A;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.4" stroke-linecap="round"><path d="M12 5 V19 M5 12 H19"></path></svg>업로드</div>
+      <div style="display:flex; align-items:center; gap:6px; background:#1E4763; border-radius:4px; padding:7px 14px; font-size:13px; white-space:nowrap; flex-shrink:0; font-weight:500; color:#DCE8F0; cursor:pointer;" style-hover="background:#2A567A;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>새 폴더</div>
+      <div style="display:flex; align-items:center; gap:6px; background:#1E4763; border-radius:4px; padding:7px 14px; font-size:13px; white-space:nowrap; flex-shrink:0; font-weight:500; color:#DCE8F0; cursor:pointer;" style-hover="background:#2A567A;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round"><path d="M8 6 H19 M8 12 H19 M8 18 H19"></path><path d="M4.5 6 H4.51 M4.5 12 H4.51 M4.5 18 H4.51"></path></svg>정렬</div>
+      <div style="display:flex; align-items:center; gap:6px; background:#1E4763; border-radius:4px; padding:7px 14px; font-size:13px; white-space:nowrap; flex-shrink:0; font-weight:500; color:#8FA9BC; cursor:pointer;" style-hover="background:#2A567A; color:#E88078;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E03A2F" stroke-width="2.2" stroke-linecap="round"><path d="M5 7 H19 M9 7 V4.5 H15 V7 M7 7 L8 20 H16 L17 7"></path></svg>삭제</div>
+    </div>
+    <div style="margin-left:auto; display:flex; align-items:center; gap:8px; background:#0E2536; border:1px solid #1E4763; border-radius:4px; padding:7px 14px; width:260px; min-width:0; flex-shrink:1; overflow:hidden;">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B8CAB" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.5 15.5 L20 20"></path></svg>
+      <div style="font-size:13px; color:#5B8CAB; white-space:nowrap;">받은 파일 검색…</div>
+    </div>
+  </div>
+
+  <!-- 경로 표시줄 -->
+  <div style="display:flex; align-items:center; gap:6px; padding:8px 16px; background:#12293B; border-bottom:1px solid #1E4763; flex-shrink:0;">
+    <div style="display:flex; gap:2px;">
+      <div style="width:28px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6 L8 12 L14 18"></path></svg></div>
+      <div style="width:28px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5B8CAB" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6 L16 12 L10 18"></path></svg></div>
+      <div style="width:28px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18 V7 M7 11 L12 6 L17 11"></path></svg></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px; background:#0E2536; border:1px solid #1E4763; border-radius:4px; padding:6px 12px; flex:1; font-size:13px;">
+      <span style="color:#5B8CAB;">내 보관함</span><span style="color:#3A5A72;">›</span>
+      <span style="color:#5B8CAB;">문서</span><span style="color:#3A5A72;">›</span>
+      <span style="color:#FFFFFF; font-weight:700; white-space:nowrap;">받은 파일</span>
+    </div>
+    <div style="display:flex; gap:2px;">
+      <div style="width:28px; height:28px; border-radius:4px; background:#1E4763; display:flex; align-items:center; justify-content:center; cursor:pointer;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2"><rect x="4" y="4" width="7" height="7" rx="1"></rect><rect x="13" y="4" width="7" height="7" rx="1"></rect><rect x="4" y="13" width="7" height="7" rx="1"></rect><rect x="13" y="13" width="7" height="7" rx="1"></rect></svg></div>
+      <div style="width:28px; height:28px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B8CAB" stroke-width="2.2" stroke-linecap="round"><path d="M4 6 H20 M4 12 H20 M4 18 H20"></path></svg></div>
+    </div>
+  </div>
+
+  <div style="display:flex; flex:1; min-height:0;">
+    <!-- 사이드바 -->
+    <div style="width:230px; background:#12293B; border-right:1px solid #1E4763; padding:14px 10px; display:flex; flex-direction:column; gap:2px; overflow-y:auto; flex-shrink:0;">
+      <div style="font-size:11px; font-weight:700; letter-spacing:.1em; color:#5B8CAB; padding:4px 10px 8px;">즐겨찾기</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 L14.5 8.5 L20.5 9 L16 13 L17.5 19 L12 15.8 L6.5 19 L8 13 L3.5 9 L9.5 8.5 Z"></path></svg>스크린샷</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V15 M7 11 L12 16 L17 11"></path><path d="M5 19 H19"></path></svg>다운로드</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; background:#1E4763; color:#FFFFFF; font-weight:700; cursor:pointer;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 H15 L19 8 V20 H6 Z"></path><path d="M15 4 V8 H19"></path></svg>받은 파일</div>
+      <div style="height:1px; background:#1E4763; margin:12px 6px;"></div>
+      <div style="font-size:11px; font-weight:700; letter-spacing:.1em; color:#5B8CAB; padding:4px 10px 8px;">내 보관함</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>아바타·코스튬</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>하우징 스킨</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>문서</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="5" width="16" height="13" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 16 L9.5 11.5 L13 15 L15.5 12.5 L20 16.5"></path></svg>사진·영상</div>
+      <div style="height:1px; background:#1E4763; margin:12px 6px;"></div>
+      <div style="font-size:11px; font-weight:700; letter-spacing:.1em; color:#5B8CAB; padding:4px 10px 8px;">공유 공간</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"></circle><path d="M3.5 19 C3.5 15.8 6 14 9 14 C12 14 14.5 15.8 14.5 19"></path><circle cx="17" cy="8" r="2.6"></circle><path d="M16 13.6 C18.6 13.6 20.5 15.2 20.5 18"></path></svg>길드 창고</div>
+      <div style="display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:4px; font-size:13px; cursor:pointer;" style-hover="background:#1E4763;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C16 3 19.5 6 19.5 10 C19.5 14 16 16.5 12 16.5 L7 20 L8 15.5 C5.8 14.2 4.5 12.3 4.5 10 C4.5 6 8 3 12 3 Z"></path></svg>마을 게시판</div>
+    </div>
+
+    <!-- 파일 그리드 -->
+    <div style="flex:1; display:flex; flex-direction:column; min-width:0; background:#0E2536;">
+      <div style="flex:1; overflow-y:auto; padding:24px; align-content:start; display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:8px;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">aiworks.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">amirx_codebase.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">analysis.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">f_session.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">fbrain.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">harnessX.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; background:#16374E; outline:1px solid #35B6E8; cursor:pointer;">
+          <div style="width:56px; height:68px; background:#DCE8F0; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#16374E; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2E8FC4" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"></circle><path d="M4 12 H20 M12 4 C14.5 6.5 14.5 17.5 12 20 C9.5 17.5 9.5 6.5 12 4"></path></svg></div>
+          <div style="font-size:12px; color:#FFFFFF; font-weight:700; text-align:center; word-break:break-all; line-height:1.4;">index.html</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; border-radius:4px; overflow:hidden; background:#FFFFFF url('uploads/pasted-1784344853849-0.png'); background-size:290%; background-position:10% 6%; background-repeat:no-repeat;"></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">plaza_2026_07_18.jpg</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">v1.zip</div>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:8px; padding:14px 8px; border-radius:6px; cursor:pointer;" style-hover="background:#16374E;">
+          <div style="width:56px; height:68px; background:#1E4763; border-radius:4px; position:relative; display:flex; align-items:center; justify-content:center;"><div style="position:absolute; top:0; right:0; width:16px; height:16px; background:#0E2536; clip-path:polygon(0 0,100% 100%,100% 0);"></div><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8 H19 V19 H5 Z"></path><path d="M8 8 C8 5.8 9.8 4 12 4 C14.2 4 16 5.8 16 8"></path></svg></div>
+          <div style="font-size:12px; color:#DCE8F0; text-align:center; word-break:break-all; line-height:1.4;">workspace-cc.zip</div>
+        </div>
+      </div>
+      <!-- 상태바 -->
+      <div style="display:flex; align-items:center; gap:16px; padding:8px 16px; background:#16374E; border-top:1px solid #1E4763; font-size:12px; color:#8FA9BC; flex-shrink:0; white-space:nowrap;">
+        <div>10개 항목</div>
+        <div>1개 선택 · 2.4 MB</div>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:8px;">
+          <div style="width:140px; height:6px; background:#0E2536; border-radius:3px; overflow:hidden;"><div style="width:34%; height:6px; background:#35B6E8;"></div></div>
+          <div>3.4 GB / 10 GB 사용 중</div>
+        </div>
+      </div>
+    </div>
+  </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <!-- 시작 메뉴 팝업 -->
+    <sc-if value="{{ startOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute; left:12px; top:12px; width:640px; max-width:92%; max-height:85%; background:#0E2536; border:1px solid #1E4763; border-radius:8px; box-shadow:0 24px 60px rgba(6,25,40,.5); display:flex; flex-direction:column; overflow:hidden;">
+        <div style="padding:20px 24px 0; flex-shrink:0;">
+          <div style="display:flex; align-items:center; gap:10px; background:#16374E; border:1px solid #1E4763; border-radius:999px; padding:10px 18px;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.5 15.5 L20 20"></path></svg>
+            <div style="font-size:13px; color:#5B8CAB;">앱, 파일, 친구 검색…</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:24px; padding:20px 24px 24px; flex:1; min-height:0; overflow-y:auto;">
+          <!-- 추천 -->
+          <div style="width:230px; flex-shrink:0; display:flex; flex-direction:column; gap:2px;">
+            <div style="font-size:12px; font-weight:700; color:#8FA9BC; padding:2px 10px 10px;">추천</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><img src="uploads/jingkotree-emblem.svg" style="width:20px; height:20px;" alt="">마을 광장</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"></circle><path d="M3.5 19 C3.5 15.8 6 14 9 14 C12 14 14.5 15.8 14.5 19"></path><circle cx="17" cy="8" r="2.6"></circle><path d="M16 13.6 C18.6 13.6 20.5 15.2 20.5 18"></path></svg>친구 목록</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg>보관함</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C16 3 19.5 6 19.5 10 C19.5 14 16 16.5 12 16.5 L7 20 L8 15.5 C5.8 14.2 4.5 12.3 4.5 10 C4.5 6 8 3 12 3 Z"></path></svg>마을 게시판</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E88078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7 H18 L19.5 20 H4.5 Z"></path><path d="M9 10 V7 C9 5.3 10.3 4 12 4 C13.7 4 15 5.3 15 7 V10"></path></svg>코스튬 상점</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="13" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M4 16 L9.5 11.5 L13 15 L15.5 12.5 L20 16.5"></path></svg>스크린샷 앨범</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C12 21 5 14.5 5 9.5 C5 5.9 8.1 3 12 3 C15.9 3 19 5.9 19 9.5 C19 14.5 12 21 12 21 Z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg>월드맵</div>
+            <div style="display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:4px; font-size:13px; color:#DCE8F0; cursor:pointer;" style-hover="background:#16374E;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FA9BC" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.8 7.8 M16.2 16.2 L18.4 18.4 M5.6 18.4 L7.8 16.2 M16.2 7.8 L18.4 5.6"></path></svg>설정</div>
+          </div>
+          <!-- 우측 -->
+          <div style="flex:1; display:flex; flex-direction:column; gap:20px; min-width:0;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:12px; font-weight:700; color:#8FA9BC;">빠른 검색</div>
+              <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:14px; display:flex; flex-wrap:wrap; gap:8px;">
+                <div style="border:1px solid #2A567A; border-radius:999px; padding:6px 14px; font-size:12px; color:#DCE8F0; cursor:pointer; white-space:nowrap;" style-hover="background:#1E4763;">알림 설정</div>
+                <div style="border:1px solid #2A567A; border-radius:999px; padding:6px 14px; font-size:12px; color:#DCE8F0; cursor:pointer; white-space:nowrap;" style-hover="background:#1E4763;">소리 설정</div>
+                <div style="border:1px solid #2A567A; border-radius:999px; padding:6px 14px; font-size:12px; color:#DCE8F0; cursor:pointer; white-space:nowrap;" style-hover="background:#1E4763;">아바타 꾸미기</div>
+                <div style="border:1px solid #2A567A; border-radius:999px; padding:6px 14px; font-size:12px; color:#DCE8F0; cursor:pointer; white-space:nowrap;" style-hover="background:#1E4763;">디스플레이 설정</div>
+                <div style="border:1px solid #2A567A; border-radius:999px; padding:6px 14px; font-size:12px; color:#DCE8F0; cursor:pointer; white-space:nowrap;" style-hover="background:#1E4763;">테마 설정</div>
+                <div style="border:1px solid #2A567A; border-radius:999px; padding:6px 14px; font-size:12px; color:#DCE8F0; cursor:pointer; white-space:nowrap;" style-hover="background:#1E4763;">검색 설정</div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div style="font-size:12px; font-weight:700; color:#8FA9BC;">자주 쓰는 앱</div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:18px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;" style-hover="background:#16374E; border-color:#2A567A;"><img src="uploads/jingkotree-emblem.svg" style="width:34px; height:34px;" alt=""><div style="font-size:12px; color:#DCE8F0;">마을 광장</div></div>
+                <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:18px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;" style-hover="background:#16374E; border-color:#2A567A;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7 L10 7 L12 9 L20 9 L20 18 L4 18 Z"></path></svg><div style="font-size:12px; color:#DCE8F0;">보관함</div></div>
+                <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:18px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;" style-hover="background:#16374E; border-color:#2A567A;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3.4"></circle><path d="M3.5 19 C3.5 15.8 6 14 9 14 C12 14 14.5 15.8 14.5 19"></path><circle cx="17" cy="8" r="2.6"></circle><path d="M16 13.6 C18.6 13.6 20.5 15.2 20.5 18"></path></svg><div style="font-size:12px; color:#DCE8F0;">친구</div></div>
+                <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:18px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;" style-hover="background:#16374E; border-color:#2A567A;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C16 3 19.5 6 19.5 10 C19.5 14 16 16.5 12 16.5 L7 20 L8 15.5 C5.8 14.2 4.5 12.3 4.5 10 C4.5 6 8 3 12 3 Z"></path></svg><div style="font-size:12px; color:#DCE8F0;">채팅</div></div>
+                <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:18px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;" style-hover="background:#16374E; border-color:#2A567A;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#E88078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7 H18 L19.5 20 H4.5 Z"></path><path d="M9 10 V7 C9 5.3 10.3 4 12 4 C13.7 4 15 5.3 15 7 V10"></path></svg><div style="font-size:12px; color:#DCE8F0;">상점</div></div>
+                <div style="background:#12293B; border:1px solid #1E4763; border-radius:6px; padding:18px 10px; display:flex; flex-direction:column; align-items:center; gap:10px; cursor:pointer;" style-hover="background:#16374E; border-color:#2A567A;"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 C12 21 5 14.5 5 9.5 C5 5.9 8.1 3 12 3 C15.9 3 19 5.9 19 9.5 C19 14.5 12 21 12 21 Z"></path><circle cx="12" cy="9.5" r="2.4"></circle></svg><div style="font-size:12px; color:#DCE8F0;">월드맵</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 하단 프로필 바 -->
+        <div style="display:flex; align-items:center; gap:12px; padding:12px 24px; background:#0E1B26; border-top:1px solid #1E4763; flex-shrink:0;">
+          <div style="width:32px; height:32px; border-radius:50%; background:#FFFFFF url('uploads/pasted-1784344807558-0.png'); background-size:700%; background-position:16% 8%; background-repeat:no-repeat; border:2px solid #F5C242;"></div>
+          <div style="font-size:13px; font-weight:700; color:#DCE8F0;">하늬 <span style="color:#F5C242; font-weight:700; font-size:11px;">Lv.24</span></div>
+          <div style="margin-left:auto; display:flex; gap:2px;">
+            <div style="width:36px; height:36px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8FA9BC" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.8 7.8 M16.2 16.2 L18.4 18.4 M5.6 18.4 L7.8 16.2 M16.2 7.8 L18.4 5.6"></path></svg></div>
+            <div style="width:36px; height:36px; border-radius:4px; display:flex; align-items:center; justify-content:center; cursor:pointer;" style-hover="background:#1E4763;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E88078" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 H15 M12 4 V4 M5 8 C5 8 7 4 12 4 C17 4 19 8 19 8 M8 12 V16 M12 12 V17 M16 12 V16"></path><path d="M6 8 H18 V20 H6 Z"></path></svg></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:900}}">class Component extends DCLogic {
+  state = { storageOpen: true, startOpen: false };
+  renderVals() {
+    const open = this.state.storageOpen;
+    const start = this.state.startOpen;
+    return {
+      storageOpen: open,
+      startOpen: start,
+      startBtnBg: start ? '#1E4763' : 'transparent',
+      toggleStart: () => this.setState(s => ({ startOpen: !s.startOpen })),
+      storageTabBg: open ? '#1E4763' : 'transparent',
+      storageTabBar: open ? '#F5C242' : 'transparent',
+      toggleStorage: () => this.setState(s => ({ storageOpen: !s.storageOpen })),
+      closeStorage: () => this.setState({ storageOpen: false }),
+    };
+  }
+}</script>
+</body>
+</html>

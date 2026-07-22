@@ -1,0 +1,28 @@
+/* GinkoPeoples OS — 기본 테마 T1. 테마 교체 시 이 :root 값만 갱신 */
+:root {
+  --os-bar: #0E1B26;
+  --os-base: #0E2536;
+  --os-panel: #12293B;
+  --os-raised: #16374E;
+  --os-border: #1E4763;
+  --os-accent: #F5C242;
+  --os-cyan: #35B6E8;
+  --os-green: #6FBF73;
+  --os-danger: #E03A2F;
+  --os-text: #DCE8F0;
+  --os-dim: #8FA9BC;
+  --os-wall: #45AEDD;
+  --radius-btn: 4px; --radius-card: 8px; --radius-panel: 12px;
+  --taskbar-h: 52px; --icon: 40px;
+}
+.os-btn { background: var(--os-raised); color: var(--os-accent);
+  border-radius: var(--radius-btn); min-height: 48px; padding: 0 36px;
+  font-weight: 700; border: none; }
+.os-btn:hover { background: var(--os-border); }
+.os-btn--accent { background: var(--os-cyan); color: var(--os-base); }
+.os-btn--approve { background: var(--os-green); color: var(--os-base); }
+.os-btn--danger { background: var(--os-danger); color: #fff; }
+.os-input { background: var(--os-base); border: 1px solid var(--os-border);
+  border-radius: 4px; color: var(--os-text); padding: 9px 14px; }
+.os-input:focus { border: 2px solid var(--os-cyan);
+  box-shadow: 0 0 0 4px rgba(53,182,232,.15); outline: none; }

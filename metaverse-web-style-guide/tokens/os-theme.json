@@ -1,0 +1,211 @@
+{
+  "name": "GinkoPeoples OS Design System",
+  "defaultTheme": "T1",
+  "principle": "면 색·1px 아웃라인·텍스트/아이콘 색으로 강조. 액센트 보더선(상하좌우) 금지. 보더는 구분 용도만.",
+  "components": {
+    "taskbar": {
+      "height": 52,
+      "iconSize": 40,
+      "iconRadius": 4,
+      "hover": "#1E4763",
+      "runningIndicator": "gold bar 16x2"
+    },
+    "window": {
+      "titlebarBg": "#0E1B26",
+      "control": "36x28",
+      "closeHover": "#C4271D",
+      "radius": 8,
+      "shadow": "0 20px 50px rgba(6,25,40,.45)"
+    },
+    "button": {
+      "radius": 4,
+      "minHeight": 48,
+      "paddingX": 36,
+      "primary": {
+        "bg": "#16374E",
+        "fg": "#F5C242"
+      },
+      "accent": "#35B6E8",
+      "approve": "#6FBF73",
+      "danger": "#E03A2F"
+    },
+    "input": {
+      "bg": "#0E2536",
+      "border": "#1E4763",
+      "focus": "2px #35B6E8 + 4px rgba(53,182,232,.15)"
+    },
+    "fileTile": {
+      "size": "56x68",
+      "radius": 4,
+      "selected": "#16374E + 1px cyan outline"
+    },
+    "toast": {
+      "bg": "#12293B",
+      "shadow": "0 16px 40px rgba(6,25,40,.6)"
+    },
+    "dialog": {
+      "overlay": "rgba(6,25,40,.6)",
+      "radius": 8,
+      "shadow": "0 24px 60px rgba(6,25,40,.7)"
+    },
+    "icon": {
+      "size": 24,
+      "stroke": 2.2,
+      "cap": "round",
+      "join": "round",
+      "color": "currentColor"
+    }
+  },
+  "themes": {
+    "T1": {
+      "name": "미드나잇 하버",
+      "bar": "#0E1B26",
+      "base": "#0E2536",
+      "panel": "#12293B",
+      "raised": "#16374E",
+      "border": "#1E4763",
+      "accent": "#F5C242",
+      "cyan": "#35B6E8",
+      "green": "#6FBF73",
+      "danger": "#E03A2F",
+      "text": "#DCE8F0",
+      "dim": "#8FA9BC",
+      "wall": "#45AEDD"
+    },
+    "T2": {
+      "name": "포레스트 링크스",
+      "bar": "#101B14",
+      "base": "#122019",
+      "panel": "#17281F",
+      "raised": "#1F3A2C",
+      "border": "#2A4A38",
+      "accent": "#E8A33D",
+      "cyan": "#5FC9A8",
+      "green": "#7FBF6F",
+      "danger": "#C4472D",
+      "text": "#DDE8DE",
+      "dim": "#8FA898",
+      "wall": "#6FA36B"
+    },
+    "T3": {
+      "name": "로열 앰시스트",
+      "bar": "#181025",
+      "base": "#1E1430",
+      "panel": "#281A3F",
+      "raised": "#382454",
+      "border": "#453066",
+      "accent": "#E7A6C4",
+      "cyan": "#7F9FE8",
+      "green": "#7FC49B",
+      "danger": "#D5486A",
+      "text": "#E6DEF0",
+      "dim": "#9E8FB8",
+      "wall": "#8E6FC4"
+    },
+    "T4": {
+      "name": "선셋 엠버",
+      "bar": "#1A1512",
+      "base": "#221B16",
+      "panel": "#2C231C",
+      "raised": "#3E3025",
+      "border": "#4E3D2E",
+      "accent": "#F5A742",
+      "cyan": "#5FB8C9",
+      "green": "#9FBF5F",
+      "danger": "#E0552F",
+      "text": "#EDE3D8",
+      "dim": "#A8988A",
+      "wall": "#E08A5A"
+    },
+    "T5": {
+      "name": "노르딕 프로스트",
+      "bar": "#12171C",
+      "base": "#171E25",
+      "panel": "#1D2730",
+      "raised": "#293641",
+      "border": "#33434F",
+      "accent": "#6FD0E8",
+      "cyan": "#7FB8E0",
+      "green": "#7FCBB0",
+      "danger": "#D5605A",
+      "text": "#DEE6EC",
+      "dim": "#8B9AA6",
+      "wall": "#7FA0B8"
+    },
+    "T6": {
+      "name": "체리 블라썸",
+      "bar": "#1C1618",
+      "base": "#241C1F",
+      "panel": "#2E2327",
+      "raised": "#3F3035",
+      "border": "#4E3C42",
+      "accent": "#F0A0B8",
+      "cyan": "#7FCBB8",
+      "green": "#9FC97F",
+      "danger": "#D5556A",
+      "text": "#EDE0E4",
+      "dim": "#A8949B",
+      "wall": "#E8A6BC"
+    },
+    "T7": {
+      "name": "딥 오션 아비스",
+      "bar": "#08110F",
+      "base": "#0B1715",
+      "panel": "#10201D",
+      "raised": "#153029",
+      "border": "#1E4038",
+      "accent": "#3FE0C4",
+      "cyan": "#4FD8E8",
+      "green": "#A8E85F",
+      "danger": "#E0554F",
+      "text": "#D8ECE6",
+      "dim": "#7FA096",
+      "wall": "#2E9E9E"
+    },
+    "T8": {
+      "name": "테라코타 클레이",
+      "bar": "#1B1512",
+      "base": "#231B17",
+      "panel": "#2D231D",
+      "raised": "#3E3128",
+      "border": "#4E3E32",
+      "accent": "#D98A5A",
+      "cyan": "#8FB89A",
+      "green": "#A8B36A",
+      "danger": "#C4472D",
+      "text": "#EAE0D6",
+      "dim": "#A69686",
+      "wall": "#C77B54"
+    },
+    "T9": {
+      "name": "모노 잉크",
+      "bar": "#111213",
+      "base": "#17191B",
+      "panel": "#1E2124",
+      "raised": "#2A2E32",
+      "border": "#363B40",
+      "accent": "#E8B84D",
+      "cyan": "#9AA6AE",
+      "green": "#8FB88F",
+      "danger": "#C4554D",
+      "text": "#E4E6E8",
+      "dim": "#8B9298",
+      "wall": "#9AA0A6"
+    },
+    "T10": {
+      "name": "네온 사이버",
+      "bar": "#0E0C1C",
+      "base": "#141126",
+      "panel": "#1C1733",
+      "raised": "#282047",
+      "border": "#352C5A",
+      "accent": "#F45FC4",
+      "cyan": "#4FE0F0",
+      "green": "#7FE8B0",
+      "danger": "#F0485F",
+      "text": "#E4DEF4",
+      "dim": "#8F86B8",
+      "wall": "#6E5AE0"
+    }
+  }
+}

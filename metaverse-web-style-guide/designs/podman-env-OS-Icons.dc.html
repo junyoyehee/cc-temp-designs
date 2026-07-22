@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body { margin:0; background:#0A1622; font-family:'Noto Sans KR',sans-serif; }
+</style>
+</helmet>
+<section style="padding:48px; display:flex; flex-direction:column; gap:28px;">
+  <div>
+    <div style="font-weight:700; font-size:28px; color:#DCE8F0;">podman-env OS 아이콘 세트</div>
+    <div style="font-size:14px; color:#5B8CAB; margin-top:4px;">작업표시줄 앱 아이콘 · 24×24 · 라인 스트로크 2.2 · 라운드 캡/조인 (JingkoTree 아이콘 규격)</div>
+  </div>
+
+  <!-- 앱 아이콘 6종 -->
+  <div style="display:flex; flex-direction:column; gap:12px;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">작업표시줄 앱 아이콘</div>
+    <div style="background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:22px; display:flex; gap:28px; flex-wrap:wrap;">
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:96px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H20"></path><path d="M6 20 V13 M11 20 V8 M16 20 V15 M20.5 20 V4.5" transform="translate(-1.2 0)"></path></svg>
+        <div style="font-size:12px; color:#DCE8F0; font-weight:700;">리소스 모니터</div>
+        <div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">막대 + 베이스라인</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:96px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 H19.5 V19 H4.5 Z"></path><path d="M4.5 8 L6.5 4.5 H17.5 L19.5 8"></path><path d="M10 12 H14"></path></svg>
+        <div style="font-size:12px; color:#DCE8F0; font-weight:700;">모델 보관함</div>
+        <div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">아카이브 상자</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:96px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"></rect><path d="M7 9.5 L10 12 L7 14.5"></path><path d="M12.5 15 H17"></path></svg>
+        <div style="font-size:12px; color:#DCE8F0; font-weight:700;">잡 실행</div>
+        <div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">터미널</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:96px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 H14"></path><path d="M10.5 3.5 V9 L5 18.2 A1.6 1.6 0 0 0 6.4 20.5 H17.6 A1.6 1.6 0 0 0 19 18.2 L13.5 9 V3.5"></path><path d="M7.5 15 H16.5"></path></svg>
+        <div style="font-size:12px; color:#F5C242; font-weight:700;">unsloth</div>
+        <div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">플라스크 · 환경색 골드</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:96px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 V7.5 H7.5 V11.5 L12 8.5 V11.5 L16.5 8.5 V20 Z"></path><path d="M4 20 H20.5"></path><path d="M7.5 15.5 H8.5 M11.5 15.5 H12.5"></path></svg>
+        <div style="font-size:12px; color:#35B6E8; font-weight:700;">LLaMA-Factory</div>
+        <div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">공장 · 환경색 시안</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:96px;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"></rect></svg>
+        <div style="font-size:12px; color:#DCE8F0; font-weight:700;">컴포넌트</div>
+        <div style="font-size:10px; color:#5B8CAB; font-family:'JetBrains Mono',monospace;">그리드 2×2</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 시작 버튼 + 창 컨트롤 -->
+  <div style="display:flex; gap:36px; flex-wrap:wrap;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">시작 버튼 (엠블럼)</div>
+      <div style="background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:22px; display:flex; gap:20px; align-items:center;">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 V13"></path><path d="M12 13 C8 13 5.5 10.5 5.5 6.5 C9.5 6.5 12 9 12 13 Z"></path><path d="M12 11 C12 7.5 14.2 5 17.8 5 C17.8 8.8 15.5 11 12 11 Z"></path></svg>
+        <div style="font-size:11px; color:#8FA9BC;">새싹/잎 모티프 — podman-env의 "환경을 키운다" 은유.<br>작업표시줄 좌측 40×40 타일에 24px로 배치.</div>
+      </div>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">창 컨트롤 (36×28 버튼 내 12px)</div>
+      <div style="background:#12293B; border:1px solid #1E4763; border-radius:12px; padding:22px; display:flex; gap:16px; align-items:center;">
+        <div style="width:36px; height:28px; border-radius:4px; background:#1E4763; display:flex; align-items:center; justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4" stroke-linecap="round"><path d="M5 12 H19"></path></svg></div>
+        <div style="width:36px; height:28px; border-radius:4px; background:#1E4763; display:flex; align-items:center; justify-content:center;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.4"><rect x="5" y="5" width="14" height="14" rx="1"></rect></svg></div>
+        <div style="width:36px; height:28px; border-radius:4px; background:#C4271D; display:flex; align-items:center; justify-content:center;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><path d="M6 6 L18 18 M18 6 L6 18"></path></svg></div>
+        <div style="font-size:11px; color:#8FA9BC;">텍스트 글리프 금지 — SVG 사용</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 작업표시줄 시뮬레이션 -->
+  <div style="display:flex; flex-direction:column; gap:12px; width:100%;">
+    <div style="font-size:12px; font-weight:700; letter-spacing:.12em; color:#5B8CAB;">작업표시줄 적용 미리보기 (40×40 타일 · 24px 아이콘 · 실행 중 골드 바)</div>
+    <div style="border-radius:12px; overflow:hidden; border:1px solid #1E4763;">
+      <div style="height:52px; background:#0E1B26; display:flex; align-items:center; gap:8px; padding:0 12px;">
+        <div style="width:40px; height:40px; border-radius:4px; display:flex; align-items:center; justify-content:center;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5 V13"></path><path d="M12 13 C8 13 5.5 10.5 5.5 6.5 C9.5 6.5 12 9 12 13 Z"></path><path d="M12 11 C12 7.5 14.2 5 17.8 5 C17.8 8.8 15.5 11 12 11 Z"></path></svg></div>
+        <div style="display:flex; align-items:center; gap:8px; background:#16374E; border:1px solid #1E4763; border-radius:4px; padding:8px 14px; width:240px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5B8CAB" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.5 15.5 L20 20"></path></svg><div style="font-size:13px; color:#5B8CAB;">검색하려면 여기에 입력하세요.</div></div>
+        <div style="display:flex; gap:2px;">
+          <div style="width:40px; height:40px; border-radius:4px; background:#1E4763; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 H20"></path><path d="M6 20 V13 M10.8 20 V8 M15.5 20 V15 M19.5 20 V4.5"></path></svg><div style="width:16px; height:2px; border-radius:1px; background:#F5C242;"></div></div>
+          <div style="width:40px; height:40px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 H19.5 V19 H4.5 Z"></path><path d="M4.5 8 L6.5 4.5 H17.5 L19.5 8"></path><path d="M10 12 H14"></path></svg><div style="width:16px; height:2px;"></div></div>
+          <div style="width:40px; height:40px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="2"></rect><path d="M7 9.5 L10 12 L7 14.5"></path><path d="M12.5 15 H17"></path></svg><div style="width:16px; height:2px;"></div></div>
+          <div style="width:40px; height:40px; border-radius:4px; background:#1E4763; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5C242" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5 H14"></path><path d="M10.5 3.5 V9 L5 18.2 A1.6 1.6 0 0 0 6.4 20.5 H17.6 A1.6 1.6 0 0 0 19 18.2 L13.5 9 V3.5"></path><path d="M7.5 15 H16.5"></path></svg><div style="width:16px; height:2px; border-radius:1px; background:#F5C242;"></div></div>
+          <div style="width:40px; height:40px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#35B6E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 V7.5 H7.5 V11.5 L12 8.5 V11.5 L16.5 8.5 V20 Z"></path><path d="M4 20 H20.5"></path></svg><div style="width:16px; height:2px;"></div></div>
+          <div style="width:40px; height:40px; border-radius:4px; display:flex; flex-direction:column-reverse; align-items:center; justify-content:center; gap:2px;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DCE8F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"></rect><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"></rect><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"></rect><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"></rect></svg><div style="width:16px; height:2px;"></div></div>
+        </div>
+        <div style="margin-left:auto; display:flex; align-items:center; gap:14px; font-size:12px; color:#DCE8F0;">
+          <div style="text-align:right; line-height:1.4;"><div>오후 1:15</div><div style="color:#8FA9BC;">2026-07-20</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:11px; color:#8FA9BC;">규칙: 앱 아이콘은 기본 #DCE8F0, 환경 앱은 환경색(unsloth 골드·llamafactory 시안). 열린 앱 = 타일 #1E4763 + 골드 바 16×2.</div>
+  </div>
+</section>
+</x-dc>
+</body>
+</html>
